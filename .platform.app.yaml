@@ -1,19 +1,6 @@
-name: "v2ray-xhttp"
-type: "nodejs:20"
-
-hooks:
-  build: |
-    npm install
+name: app
+type: nodejs:18
 
 web:
   commands:
-    start: "node server.js"
-
-cat > .platform/routes.yaml << 'EOF'
-"https://{default}/":
-  type: upstream
-  upstream: "app:http"
-
-"http://{default}/":
-  type: redirect
-  to: "https://{default}/"
+    start: node server.js
